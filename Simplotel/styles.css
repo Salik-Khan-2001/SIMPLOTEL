@@ -1,0 +1,335 @@
+/* styles.css - navbar: pink background, larger spaced links, always-visible thick hamburger */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: #000;
+}
+
+/* Navigation Styles */
+.nav {
+  position: relative;
+  z-index: 50;
+  background: #ff7b89; /* pink background (adjust if needed) */
+  padding: 1rem 1rem;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center nav-items in the middle */
+  width: 100%;
+  gap: 1rem;
+  position: relative; /* for absolute burger placement */
+  padding: 0 1rem;
+}
+
+/* nav items: mobile-style spacing applied on larger screens */
+.nav-items {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly; /* equal spacing between links */
+  width: 80%;
+  max-width: 1100px;
+  gap: 1rem;
+  position: static;
+  transition: none;
+}
+
+/* nav links: larger, bolder, spaced */
+.nav-link {
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.15s ease;
+  font-size: 1.125rem;
+  letter-spacing: 2px;
+  padding: 0.35rem 0.5rem;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* hover effect */
+.nav-link:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Updated hamburger (thicker, wider, rounded bars like the reference) */
+.burger {
+  display: flex; /* always visible */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 56px;            /* container width */
+  height: 40px;
+  padding: 6px 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 60;
+  position: absolute;     /* place at right */
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* each bar */
+.burger span {
+  display: block;
+  width: 36px;            /* bar length - change to 40/44 if you want longer */
+  height: 5px;            /* thicker bar */
+  background: #000;
+  border-radius: 4px;     /* rounded ends */
+  margin: 3px 0;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* open -> X transform (keeps the thicker look) */
+.burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Hero Section */
+.hero {
+  height: calc(100vh - 80px);
+  background: linear-gradient(to right, #fca5a5, #f9a8d4, #fde047);
+}
+
+.hero-content {
+  height: 100%;
+  display: flex;
+}
+
+.hero-left {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  padding: 2rem 4rem;
+}
+
+.hero-text {
+  max-width: 32rem;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  margin-bottom: 2rem;
+}
+
+.hero-btn {
+  background-color: #f87171;
+  color: #000;
+  padding: 0.75rem 2rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.hero-right {
+  width: 50%;
+  height: 100%;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Second Section */
+.second-section {
+  min-height: 100vh;
+  background: linear-gradient(to right, #fde047, #fbcfe8, #fecaca);
+}
+
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.section-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 2rem;
+}
+
+.images-grid {
+  width: 60%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  transform: scale(0.8);
+  transform-origin: left center;
+}
+
+.images-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 500px;
+}
+
+.image-container {
+  flex: 1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.images-right {
+  height: 500px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.section-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content-card-container {
+  width: 40%;
+}
+
+.content-card {
+  background-color: #f87171;
+  padding: 3rem;
+  border-radius: 8px;
+  max-width: 400px;
+}
+
+.card-subtitle {
+  color: #000;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+.card-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #000;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.card-btn:hover .arrow {
+  transform: translateX(0.25rem);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .section-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .images-grid {
+    transform: scale(1);
+    width: 100%;
+  }
+
+  .images-left,
+  .images-right {
+    height: 300px;
+  }
+
+  .content-card-container {
+    width: 100%;
+  }
+
+  .content-card {
+    max-width: 100%;
+  }
+}
+
+/* MOBILE: collapse nav into dropdown (burger still visible) */
+@media (max-width: 768px) {
+  /* collapse nav-items into vertical menu like original mobile style */
+  .nav-items {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    background: #ff7b89;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease;
+    z-index: 55;
+    width: 100%;
+  }
+
+  .nav-items.open {
+    max-height: 400px; /* enough to show items */
+  }
+
+  .burger {
+    position: relative; /* inline in container on small screens */
+    right: auto;
+    top: auto;
+    transform: none;
+  }
+
+  .nav-link {
+    font-size: 1.05rem;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* shrink hero height a bit on small screens */
+  .hero {
+    height: auto;
+    padding-bottom: 2rem;
+  }
+
+  .hero-right {
+    height: 300px;
+  }
+}
+

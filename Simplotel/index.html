@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurant Website</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="logo"> <!-- optional logo / spacing element --> </div>
+
+      <div class="nav-items" id="navItems" aria-label="Primary navigation">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Order</a>
+        <a href="#" class="nav-link">Food</a>
+        <a href="#" class="nav-link">Restaurant</a>
+        <a href="#" class="nav-link">Testimonials</a>
+        <a href="#" class="nav-link">Contact Us</a>
+      </div>
+
+      <!-- Hamburger / burger menu (always visible) -->
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navItems">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-text">
+          <h1 class="hero-title">LOREM IPSUM</h1>
+          <p class="hero-description">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique.
+            Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam ut
+            tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, in tincidunt erat pretium.
+            Sed pulvinar, massa ac porta viverra.
+          </p>
+          <button class="hero-btn">Click Me</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="assets/hero-burger.jpg" alt="Gourmet burger with fries and dipping sauce" class="hero-image" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Second Section -->
+  <section class="second-section">
+    <div class="section-container">
+      <div class="section-content">
+        <div class="images-grid">
+          <div class="images-left">
+            <div class="image-container">
+              <img src="assets/restaurant-collage.jpg" alt="Restaurant neon sign" class="section-image" />
+            </div>
+            <div class="image-container">
+              <img src="assets/cozy-restaurant-interior-with-tables-and-chairs.jpg" alt="Restaurant interior" class="section-image" />
+            </div>
+          </div>
+          <div class="images-right">
+            <img src="assets/elegant-food-plating-with-garnish.jpg" alt="Gourmet food dishes" class="section-image" />
+          </div>
+        </div>
+
+        <div class="content-card-container">
+          <div class="content-card">
+            <p class="card-subtitle">LOREM IPSUM</p>
+            <h2 class="card-title">LOREM IPSUM SET ADEMIR</h2>
+            <button class="card-btn">
+              <span>Click</span>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // simple burger toggle
+    const burger = document.getElementById('burger');
+    const navItems = document.getElementById('navItems');
+
+    burger.addEventListener('click', () => {
+      const open = navItems.classList.toggle('open');
+      burger.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
